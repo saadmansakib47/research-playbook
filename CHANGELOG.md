@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Planted-flaw evaluation scenarios under `skills/research-playbook/evals/evals.md` (leakage, unfair baseline/stats/bug rerun, fake citation/anonymity leak).
 - Zero-dependency Python scripts and unit tests under `skills/research-playbook/scripts/`: `stats_battery.py`, `citation_check.py`, `anonymity_scan.py`, `json_to_latex.py`, and `test_scripts.py`.
 - Reusable Markdown templates under `skills/research-playbook/assets/`: `preregistration.md`, `run-matrix.md`, `claim-evidence-table.md`, `threat-model.md`, `ethics-checklist.md`, and `rebuttal.md`.
 - `DRAFT` domain guides (awaiting domain-practitioner review) following the standard 11-section template: `domain-pure-ml.md`, `domain-deep-learning.md`, `domain-genai-agents.md`, `domain-cv.md`, and `domain-embedded.md`.
