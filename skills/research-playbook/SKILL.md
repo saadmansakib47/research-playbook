@@ -60,11 +60,11 @@ Load only the references relevant to the current project and phase. **A project 
 | `references/domain-rl-marl.md` | Reinforcement learning / multi-agent RL projects | Ready |
 | `references/domain-vehicular.md` | Vehicular, CAV, V2X, OTA, or automotive-systems projects | Ready |
 | `references/domain-security.md` | Security, adversarial, intrusion-detection, or disclosure projects | Ready |
-| `references/domain-pure-ml.md` | Classical / tabular / pure ML projects | Planned (DRAFT) |
-| `references/domain-deep-learning.md` | Deep learning architecture, training, or scaling projects | Planned (DRAFT) |
-| `references/domain-genai-agents.md` | LLM, GenAI, RAG, or agentic-system projects | Planned (DRAFT) |
-| `references/domain-cv.md` | Computer vision, detection, segmentation, or video projects | Planned (DRAFT) |
-| `references/domain-embedded.md` | Embedded, MCU, edge, real-time, or hardware-in-the-loop projects | Planned (DRAFT) |
+| `references/domain-pure-ml.md` | Classical / tabular / pure ML projects | DRAFT |
+| `references/domain-deep-learning.md` | Deep learning architecture, training, or scaling projects | DRAFT |
+| `references/domain-genai-agents.md` | LLM, GenAI, RAG, or agentic-system projects | DRAFT |
+| `references/domain-cv.md` | Computer vision, detection, segmentation, or video projects | DRAFT |
+| `references/domain-embedded.md` | Embedded, MCU, edge, real-time, or hardware-in-the-loop projects | DRAFT |
 
 Companion folders:
 - [`assets/`](./assets/) — Reusable templates (preregistration, run matrix, claim-evidence table, threat model, ethics checklist, rebuttal).

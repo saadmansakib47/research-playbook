@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `DRAFT` domain guides (awaiting domain-practitioner review) following the standard 11-section template: `domain-pure-ml.md`, `domain-deep-learning.md`, `domain-genai-agents.md`, `domain-cv.md`, and `domain-embedded.md`.
 - Remaining phase guides: `literature.md`, `writing-review.md`, and `submission.md`.
 - Priority domain guides following the standard 11-section template: `domain-rl-marl.md`, `domain-vehicular.md`, and `domain-security.md`.
 - `skills/research-playbook/references/statistics.md` covering split discipline, statistical unit & hierarchical/stratified bootstrap, power & stopping rules, design/metric-matched tests, Holm–Bonferroni & effect sizes, Clopper–Pearson / distribution checks, baseline tuning parity, run invalidation, diagnostic guardrails, and reporting checklist.
