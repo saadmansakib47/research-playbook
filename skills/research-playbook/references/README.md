@@ -3,10 +3,10 @@
 Flat, one-level-deep phase and domain guides loaded on demand from [`../SKILL.md`](../SKILL.md).
 
 ## Phase Guides
+- [`literature.md`](./literature.md) — **Ready**
 - [`statistics.md`](./statistics.md) — **Ready**
-- `literature.md` — Planned
-- `writing-review.md` — Planned
-- `submission.md` — Planned
+- [`writing-review.md`](./writing-review.md) — **Ready**
+- [`submission.md`](./submission.md) — **Ready**
 
 ## Domain Guides
 Ready:

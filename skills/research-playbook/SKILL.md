@@ -53,10 +53,10 @@ Load only the references relevant to the current project and phase. **A project 
 
 | File | When to Load | Status |
 | :--- | :--- | :--- |
-| `references/literature.md` | Phase 1 survey, search log, inclusion rules, related-work matrix, pre-submission novelty re-check | Planned |
+| `references/literature.md` | Phase 1 survey, search log, inclusion rules, related-work matrix, pre-submission novelty re-check | Ready |
 | `references/statistics.md` | Phase 2 pre-registration/power analysis, Phase 3 statistical battery, bootstrap, corrections, diagnostic flags | Ready |
-| `references/writing-review.md` | Phase 4 drafting, tables/figures, claim-evidence trace, threats to validity, Reviewer #2 passes | Planned |
-| `references/submission.md` | Phase 4 CFP compliance, citations, anonymity scan, AI disclosure, artifact release, rebuttal, camera-ready | Planned |
+| `references/writing-review.md` | Phase 4 drafting, tables/figures, claim-evidence trace, threats to validity, Reviewer #2 passes | Ready |
+| `references/submission.md` | Phase 4 CFP compliance, citations, anonymity scan, AI disclosure, artifact release, rebuttal, camera-ready | Ready |
 | `references/domain-rl-marl.md` | Reinforcement learning / multi-agent RL projects | Ready |
 | `references/domain-vehicular.md` | Vehicular, CAV, V2X, OTA, or automotive-systems projects | Ready |
 | `references/domain-security.md` | Security, adversarial, intrusion-detection, or disclosure projects | Ready |
