@@ -57,9 +57,9 @@ Load only the references relevant to the current project and phase. **A project 
 | `references/statistics.md` | Phase 2 pre-registration/power analysis, Phase 3 statistical battery, bootstrap, corrections, diagnostic flags | Ready |
 | `references/writing-review.md` | Phase 4 drafting, tables/figures, claim-evidence trace, threats to validity, Reviewer #2 passes | Planned |
 | `references/submission.md` | Phase 4 CFP compliance, citations, anonymity scan, AI disclosure, artifact release, rebuttal, camera-ready | Planned |
-| `references/domain-rl-marl.md` | Reinforcement learning / multi-agent RL projects | Planned (priority) |
-| `references/domain-vehicular.md` | Vehicular, CAV, V2X, OTA, or automotive-systems projects | Planned (priority) |
-| `references/domain-security.md` | Security, adversarial, intrusion-detection, or disclosure projects | Planned (priority) |
+| `references/domain-rl-marl.md` | Reinforcement learning / multi-agent RL projects | Ready |
+| `references/domain-vehicular.md` | Vehicular, CAV, V2X, OTA, or automotive-systems projects | Ready |
+| `references/domain-security.md` | Security, adversarial, intrusion-detection, or disclosure projects | Ready |
 | `references/domain-pure-ml.md` | Classical / tabular / pure ML projects | Planned (DRAFT) |
 | `references/domain-deep-learning.md` | Deep learning architecture, training, or scaling projects | Planned (DRAFT) |
 | `references/domain-genai-agents.md` | LLM, GenAI, RAG, or agentic-system projects | Planned (DRAFT) |

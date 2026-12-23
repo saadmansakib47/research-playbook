@@ -8,11 +8,11 @@ Flat, one-level-deep phase and domain guides loaded on demand from [`../SKILL.md
 - `writing-review.md` — Planned
 - `submission.md` — Planned
 
-## Planned Domain Guides
-Priority (to be verified first):
-- `domain-rl-marl.md`
-- `domain-vehicular.md`
-- `domain-security.md`
+## Domain Guides
+Ready:
+- [`domain-rl-marl.md`](./domain-rl-marl.md) — **Ready**
+- [`domain-vehicular.md`](./domain-vehicular.md) — **Ready**
+- [`domain-security.md`](./domain-security.md) — **Ready**
 
 Later (labeled `DRAFT` until reviewed by a domain practitioner):
 - `domain-pure-ml.md`
