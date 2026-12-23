@@ -72,7 +72,9 @@ Phase 4: Manuscript, Adversarial Review & Submission
 
 6. **Pre-register the experiment matrix**
    - Plan configurations explicitly: `algorithms × ablations × problem scales × seeds`.
-   - Use sufficient statistical power from day one (**10+ seeds** per configuration when feasible for bootstrap CIs and effect sizes).
+   - Split seeds/data into **train**, **development**, and **final test** sets. Tune and debug on **development only**; open the **final test** only after freezing code. If code changes afterwards, log the change and use **fresh test seeds**.
+   - Set seed counts by **pilot variance or power analysis** (**10 seeds** is a starting point, not a universal guarantee). **Fix stopping rules** before adding seeds.
+   - Give every compared baseline a **comparable tuning budget**, and record search ranges, trial counts, and the model-selection rule.
    - Lock the **multiple-comparison test family** (e.g., Holm–Bonferroni) *before* inspecting results.
 
 7. **Prepare environment & core implementation**
@@ -105,16 +107,17 @@ Chain the pipeline with **incremental saving** so crashes never discard complete
 
 ```text
 Train (queued, multi-algo)
-  → Fixed-Seed Deterministic Eval (strictly disjoint from training seeds)
+  → Fixed-Seed Deterministic Eval (dev for iteration; final test only after code freeze)
   → Automated Statistical Battery
   → Automated Diagnostic Interpretation
   → Update JSON Registry + Human-Readable Run Matrix (.md) + Modular Project Log
 ```
 
 ### Recommended Statistical Battery
+- Statistical unit & nesting: Explicitly define the **statistical unit** (usually the independent training run / seed). Use **hierarchical or stratified bootstrap** for episodes or evaluations nested inside seeds so sample size is not inflated.
 - Central tendency & spread: `Mean ± SD`, **Interquartile Mean (IQM)** with bootstrap `95% CI` (e.g., 10,000 samples).
 - Binary failure/crash rates: exact **Clopper–Pearson `95% CI`**.
-- Pairwise tests: Welch's *t*-test with **Holm–Bonferroni** adjustment across the pre-registered family, plus **Hedges' *g*** effect size.
+- Pairwise tests: Match tests to the experimental design — use **paired** tests where runs are truly paired (e.g., matched seeds/instances) and unpaired otherwise (e.g., Welch's *t*-test), and match the test to the reported metric (**mean vs. IQM**). Apply **Holm–Bonferroni** adjustment across the pre-registered family, plus **Hedges' *g*** effect size.
 - Behavioral/distribution checks (when relevant): `χ²`, Jensen–Shannon divergence (**JSD**), or equivalent divergence metrics.
 - Generalization & safety checks: out-of-distribution (OOD) / zero-shot transfer and ablation of safety layers (measuring real failure/crash rates).
 
@@ -132,7 +135,7 @@ After each batch, run an interpretation script that summarizes **diagnostic flag
 After each cycle:
 1. Read the statistical output and diagnostic flags.
 2. Identify whether a **code bug fix**, **new ablation**, **additional scale/seed**, or **clean negative-result acceptance** is warranted.
-3. Document diagnosis + fix, commit cleanly, and repeat until the evidence solidly supports or refutes each RQ.
+3. Document diagnosis + fix, commit cleanly, and repeat until the evidence solidly supports or refutes each RQ. After any bug fix, **mark affected runs invalid** and **rerun all compared methods** under the fixed code.
 4. Perform a careful **dead-code / legacy-file cleanup pass** before major sweeps (verify nothing active is removed).
 
 ---
