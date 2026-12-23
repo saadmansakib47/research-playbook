@@ -47,6 +47,32 @@ Phase 4: Manuscript, Adversarial Review & Submission
 
 ---
 
+## Reference Routing
+
+Load only the references relevant to the current project and phase. **A project may load more than one domain file** (e.g., `domain-security.md` + `domain-vehicular.md` for automotive security). References are flat (one level deep) under [`references/`](./references/).
+
+| File | When to Load | Status |
+| :--- | :--- | :--- |
+| `references/literature.md` | Phase 1 survey, search log, inclusion rules, related-work matrix, pre-submission novelty re-check | Planned |
+| `references/statistics.md` | Phase 2 pre-registration/power analysis, Phase 3 statistical battery, bootstrap, corrections, diagnostic flags | Planned (next) |
+| `references/writing-review.md` | Phase 4 drafting, tables/figures, claim-evidence trace, threats to validity, Reviewer #2 passes | Planned |
+| `references/submission.md` | Phase 4 CFP compliance, citations, anonymity scan, AI disclosure, artifact release, rebuttal, camera-ready | Planned |
+| `references/domain-rl-marl.md` | Reinforcement learning / multi-agent RL projects | Planned (priority) |
+| `references/domain-vehicular.md` | Vehicular, CAV, V2X, OTA, or automotive-systems projects | Planned (priority) |
+| `references/domain-security.md` | Security, adversarial, intrusion-detection, or disclosure projects | Planned (priority) |
+| `references/domain-pure-ml.md` | Classical / tabular / pure ML projects | Planned (DRAFT) |
+| `references/domain-deep-learning.md` | Deep learning architecture, training, or scaling projects | Planned (DRAFT) |
+| `references/domain-genai-agents.md` | LLM, GenAI, RAG, or agentic-system projects | Planned (DRAFT) |
+| `references/domain-cv.md` | Computer vision, detection, segmentation, or video projects | Planned (DRAFT) |
+| `references/domain-embedded.md` | Embedded, MCU, edge, real-time, or hardware-in-the-loop projects | Planned (DRAFT) |
+
+Companion folders:
+- [`assets/`](./assets/) — Reusable templates (preregistration, run matrix, claim-evidence table, threat model, ethics checklist, rebuttal).
+- [`scripts/`](./scripts/) — Executable helpers with tests (stats battery, citation check, anonymity scan, JSON-to-LaTeX).
+- [`evals/`](./evals/) — Test prompts and expected behaviors (including planted-flaw checks).
+
+---
+
 ## Phase 1: Discovery & Problem Formulation
 
 1. **Select domain & sub-area**

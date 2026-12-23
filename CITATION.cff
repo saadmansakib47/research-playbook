@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this research playbook or skill in your work, please cite it as below."
+title: "research-playbook"
+type: software
+authors:
+  - alias: saadmansakib47
+repository-code: "https://github.com/saadmansakib47/research-playbook"
+url: "https://github.com/saadmansakib47/research-playbook"
+license: MIT
+date-released: 2026-12-23
+keywords:
+  - research-workflow
+  - reproducibility
+  - empirical-research
+  - agent-skill

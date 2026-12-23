@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to `research-playbook` will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Added
+- Repository metadata and contributor files: `LICENSE`, `CHANGELOG.md`, `CONTRIBUTING.md`, `CITATION.cff`, `AGENTS.md`.
+- Modular router skill layout under `skills/research-playbook/` with `references/`, `assets/`, `scripts/`, and `evals/`.
+- Reference routing table in `skills/research-playbook/SKILL.md`.
+- Agent Safety Rules near the top of `SKILL.md`.
+- Missing research stages: literature protocol, feasibility & kill criteria, data governance, ethics & safety, threats to validity, citation verification, team & policy rules, artifact readiness, post-submission lifecycle, current-CFP check, and double-blind public-repo policy check.
+
+### Changed
+- Moved `SKILL.md` to `skills/research-playbook/SKILL.md`.
+- Tightened split discipline (train/dev/final test), statistical unit & hierarchical/stratified bootstrap, paired/metric-matched testing, power-based seed counts & stopping rules, comparable baseline tuning budgets, and invalidation/rerun after bug fixes.
+
+## [0.1.0] - 2026-12-23
+
+### Added
+- Initial scaffold of `README.md` and `SKILL.md` covering Phases 1–4.
