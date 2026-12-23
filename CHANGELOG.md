@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Reusable Markdown templates under `skills/research-playbook/assets/`: `preregistration.md`, `run-matrix.md`, `claim-evidence-table.md`, `threat-model.md`, `ethics-checklist.md`, and `rebuttal.md`.
 - `DRAFT` domain guides (awaiting domain-practitioner review) following the standard 11-section template: `domain-pure-ml.md`, `domain-deep-learning.md`, `domain-genai-agents.md`, `domain-cv.md`, and `domain-embedded.md`.
 - Remaining phase guides: `literature.md`, `writing-review.md`, and `submission.md`.
 - Priority domain guides following the standard 11-section template: `domain-rl-marl.md`, `domain-vehicular.md`, and `domain-security.md`.
