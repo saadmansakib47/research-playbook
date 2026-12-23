@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- `skills/research-playbook/references/statistics.md` covering split discipline, statistical unit & hierarchical/stratified bootstrap, power & stopping rules, design/metric-matched tests, Holm–Bonferroni & effect sizes, Clopper–Pearson / distribution checks, baseline tuning parity, run invalidation, diagnostic guardrails, and reporting checklist.
 - Repository metadata and contributor files: `LICENSE`, `CHANGELOG.md`, `CONTRIBUTING.md`, `CITATION.cff`, `AGENTS.md`.
 - Modular router skill layout under `skills/research-playbook/` with `references/`, `assets/`, `scripts/`, and `evals/`.
 - Reference routing table in `skills/research-playbook/SKILL.md`.
