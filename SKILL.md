@@ -17,6 +17,16 @@ Designed to be read directly by humans and followed step-by-step by AI agents.
 
 ---
 
+## Agent Safety Rules
+
+- **Never invent results, citations, or runs.** Every number, plot, and reference must trace to an actual artifact or opened source.
+- **Never edit raw results.** Keep raw outputs immutable; derive summary tables, plots, and filtered views in new files.
+- **Ask before high-impact actions:** long or paid runs, deleting files, publishing, or submitting.
+- **Log every deviation** from the pre-registered plan (code changes, dropped configs, added ablations, changed tests or seeds).
+- **Separate confirmatory results from exploratory ones.** Label post-hoc findings explicitly as exploratory.
+
+---
+
 ## Quick Overview
 
 ```text
