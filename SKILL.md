@@ -42,12 +42,15 @@ Phase 4: Manuscript, Adversarial Review & Submission
 1. **Select domain & sub-area**
    - Prefer domains that compound existing expertise or bridge into high-impact adjacent problems (e.g., *systems/CPS + security*).
    - Survey recent top-venue papers (last 2–4 years) to establish the real SOTA rather than outdated baselines.
+   - Maintain a **literature protocol**: search log (queries, databases, dates), inclusion/exclusion rules, and a structured related-work matrix. Schedule a **novelty re-check** right before submission.
 
 2. **Extract research gaps & formulate Research Questions (RQs)**
    - List concrete gaps (missing ablations, unverified assumptions, confounds, scaling limits, security blind spots).
    - Scope RQs aggressively to what your **compute, timeline, and data** can rigorously answer.
+   - Run a **feasibility check**: estimate compute, API cost, storage, timeline, and explicit **kill criteria** before investing heavily.
 
 3. **Lock 1–2 candidate venues *early* (primary + backup)**
+   - Read the **current Call for Papers (CFP)** each time — do not reuse rules from prior editions.
    - Download the **official LaTeX template** before writing prose.
    - Record:
      - Submission format (1-col vs. 2-col, page limit, short vs. regular track)
@@ -55,6 +58,7 @@ Phase 4: Manuscript, Adversarial Review & Submission
      - Review model (single-blind vs. double-blind)
      - AI-assistance disclosure policy
      - Exact deadline in **both AoE and local timezone**
+   - Clarify **team & policy rules** early: authorship roles, supervisor checkpoints, dual-submission restrictions, and preprint/arXiv policy.
 
 4. **Analyze & formalize the problem**
    - Define state/action spaces, threat/fault models, constraints, rewards/objectives, and evaluation metrics.
@@ -77,9 +81,11 @@ Phase 4: Manuscript, Adversarial Review & Submission
    - Give every compared baseline a **comparable tuning budget**, and record search ranges, trial counts, and the model-selection rule.
    - Lock the **multiple-comparison test family** (e.g., Holm–Bonferroni) *before* inspecting results.
 
-7. **Prepare environment & core implementation**
+7. **Prepare environment, data, ethics & core implementation**
    - Pin dependencies and record hardware/software versions (Python, PyTorch/CUDA, GPU, OS).
    - Keep configuration centralized and reproducible (fixed seeds, clean CLI flags, deterministic eval mode).
+   - **Data governance:** verify leakage checks, dataset licenses, participant consent (if applicable), and document a datasheet or model card.
+   - **Ethics & safety:** check IRB / human-subjects requirements, responsible disclosure procedures, and potential misuse / dual-use risks.
 
 8. **Implement trivial heuristic baselines *first***
    - Build simple non-learning baselines (`random`, `greedy`, `sequential`/`rule-based`) and run them **before** launching long training sweeps.
@@ -164,9 +170,10 @@ After each cycle:
       3. Actual code behavior
     - Fix one blocker at a time with minimal, surgical edits.
     - Replace overclaiming verbs (`prove`, `decisive`, `purely`) with calibrated empirical language (`show`, `observe`, `under finite budgets`).
-    - Disclose limitations honestly (confounds, non-significance after correction, heuristic performance, sim-to-real gaps).
+    - Disclose limitations and **threats to validity** honestly (internal, external, construct, and statistical — including confounds, non-significance after correction, heuristic performance, and sim-to-real gaps).
 
 14. **Venue compliance & double-blind submission check**
+    - **Novelty & citations:** Run a final novelty re-check against newly published work. Open and verify every cited source directly — **never cite from memory**.
     - **Format:** Correct template, page count, abstract word count, total char count, margins, no float-only trailing pages, balanced spacing between stacked floats/captions.
     - **References:** Verify every citation actually supports its claim, check venue/year/volume/pages/DOI, and brace-protect capitalization (`{PPO}`, `{ISO}`, `{CAVs}`, `{UDS}`).
     - **Anonymity (if double-blind):**
@@ -174,7 +181,13 @@ After each cycle:
       - Clear PDF `Author` metadata (`\hypersetup{pdfauthor={}}`).
       - Use an anonymous filename (e.g., `Venue_2027_Anonymous.pdf`).
     - **AI disclosure:** Include any required AI-assistance declaration under the venue's specified heading and obtain co-author sign-off.
+    - **Artifact readiness:** Test clean-machine reproduction and prepare an archived release with a DOI (when permitted by the venue).
     - **Submission:** Upload → preview inside the submission portal → verify confirmation email & **record the Paper ID** → save an exact copy of the submitted PDF.
+
+15. **Post-submission lifecycle**
+    - **Rebuttal / author response:** Answer reviewer questions directly using verified runs, tables, and statistics — never fabricate new numbers under time pressure.
+    - **Revision after rejection:** Triage reviewer feedback, separate valid methodological gaps from venue mismatch, fix root issues, and update the pre-submission checklist before resubmitting.
+    - **Camera-ready:** Restore author metadata, un-anonymize approved repo/artifact links, verify copyright/licensing forms, and archive the final PDF and DOI-backed artifact.
 
 ---
 
@@ -186,5 +199,5 @@ After each cycle:
 - **Up-to-date `README.md`:** Exact copy-paste commands for setup, training, evaluation, dashboard, statistical battery, figure generation, tests, and website.
 - **Dedicated local dashboard (Web UI):** Build a minimal local web dashboard with presets, paper defaults, and a sequential multi-algorithm queue — and smoke-test the queue end-to-end before launching long runs.
 - **Public research website (GitHub Pages):** Build early, sync metrics automatically from exported `summary.json`, cover it with automated tests (`python -W error`), and **keep links out of double-blind review PDFs** until camera-ready.
-- **Protect starred GitHub repos during double-blind review:** Never switch a starred public repo to private (GitHub permanently deletes stars). Keep the code repo public without adding the new paper title/PDF, and push the manuscript to a **separate private repo** until acceptance/camera-ready.
+- **Protect starred GitHub repos during double-blind review:** First check whether keeping a public repo violates the venue's anonymity policy. Never switch a starred public repo to private (GitHub permanently deletes stars). Where allowed, keep the code repo public without adding the new paper title/PDF, and push the manuscript to a **separate private repo** until acceptance/camera-ready.
 - **Commit hygiene:** Commit after every verified milestone (bug fix, test pass, experiment batch, review pass) so everything stays revertible and auditable.
