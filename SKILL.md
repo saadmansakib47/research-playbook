@@ -1,0 +1,187 @@
+---
+name: research-playbook
+description: >-
+  End-to-end empirical research-to-submission playbook for CS/AI/systems/security
+  projects. Guides domain selection, SOTA gap analysis, RQ scoping, pre-flight
+  code-vs-claim audits, automated test/eval/stats/interpretation pipelines,
+  publication-grade LaTeX drafting, hostile reviewer passes, double-blind
+  hygiene, and submission verification. Use when starting a new research project,
+  auditing an experiment pipeline, or preparing a conference/journal submission.
+---
+
+# Research-to-Submission Playbook
+
+A reusable, battle-tested workflow for taking an empirical CS / AI / systems /
+security research project from initial idea to peer-reviewed submission.
+Designed to be read directly by humans and followed step-by-step by AI agents.
+
+---
+
+## Quick Overview
+
+```text
+Phase 1: Discovery & Problem Formulation
+   └─> Domain → SOTA & Gaps → RQs → Target Venue → Formalization & Falsification Criteria
+
+Phase 2: Architecture, Pre-Flight Audit & Baselines
+   └─> Run Matrix & Test Family → Env & Code → Trivial Heuristics First → Silent-Bug Audit → Auto-Tests
+
+Phase 3: Iterative Experiment Engine
+   └─> Queued Runs → Fixed-Seed Eval → Statistical Battery → Diagnostic Interpretation
+       → Registry & Modular Log → Stop/Reassess Gate (fix / ablate / accept negative / pivot)
+
+Phase 4: Manuscript, Adversarial Review & Submission
+   └─> Official Venue Template → JSON-Generated Tables & Figures → Reviewer #2 Passes
+       → Double-Blind & Compliance Sweep → Submit & Record Paper ID
+```
+
+---
+
+## Phase 1: Discovery & Problem Formulation
+
+1. **Select domain & sub-area**
+   - Prefer domains that compound existing expertise or bridge into high-impact adjacent problems (e.g., *systems/CPS + security*).
+   - Survey recent top-venue papers (last 2–4 years) to establish the real SOTA rather than outdated baselines.
+
+2. **Extract research gaps & formulate Research Questions (RQs)**
+   - List concrete gaps (missing ablations, unverified assumptions, confounds, scaling limits, security blind spots).
+   - Scope RQs aggressively to what your **compute, timeline, and data** can rigorously answer.
+
+3. **Lock 1–2 candidate venues *early* (primary + backup)**
+   - Download the **official LaTeX template** before writing prose.
+   - Record:
+     - Submission format (1-col vs. 2-col, page limit, short vs. regular track)
+     - Abstract word limit and total character limit (if any)
+     - Review model (single-blind vs. double-blind)
+     - AI-assistance disclosure policy
+     - Exact deadline in **both AoE and local timezone**
+
+4. **Analyze & formalize the problem**
+   - Define state/action spaces, threat/fault models, constraints, rewards/objectives, and evaluation metrics.
+   - Audit notation against the base paper(s) you extend to avoid acronym or symbol collisions (e.g., reusing an acronym for two different meanings).
+
+5. **Write Hypotheses & Falsification Criteria *before* running experiments**
+   - Explicitly state:
+     - What evidence **supports** the hypothesis.
+     - What evidence **refutes** it.
+     - Which primary metric and statistical test family will decide it.
+
+---
+
+## Phase 2: Architecture, Pre-Flight Audit & Baselines
+
+6. **Pre-register the experiment matrix**
+   - Plan configurations explicitly: `algorithms × ablations × problem scales × seeds`.
+   - Use sufficient statistical power from day one (**10+ seeds** per configuration when feasible for bootstrap CIs and effect sizes).
+   - Lock the **multiple-comparison test family** (e.g., Holm–Bonferroni) *before* inspecting results.
+
+7. **Prepare environment & core implementation**
+   - Pin dependencies and record hardware/software versions (Python, PyTorch/CUDA, GPU, OS).
+   - Keep configuration centralized and reproducible (fixed seeds, clean CLI flags, deterministic eval mode).
+
+8. **Implement trivial heuristic baselines *first***
+   - Build simple non-learning baselines (`random`, `greedy`, `sequential`/`rule-based`) and run them **before** launching long training sweeps.
+   - Purpose: immediately exposes reward bugs, degenerate optima, constraint leaks, or cases where simple rules outperform learned models.
+
+9. **Pre-flight Code-vs-Claim & Silent-Bug Audit (Mandatory Gate)**
+   Before spending serious compute, verify with targeted tests:
+   - **Optimizer reachability:** Every trainable module/extractor is actually registered in the optimizer and receives non-zero gradients.
+   - **Wrapper & logging order:** Normalization/scaling wraps logging cleanly (e.g., `VecNormalize(VecMonitor(env))`) so logs report true unnormalized metrics.
+   - **Flag reachability:** Every CLI/UI ablation flag actually alters the computation as described in the paper (watch out for excluded keys, routing-only tensors, or shadowed configs).
+   - **Confound isolation:** Check for bijective identity leakage (e.g., `N_agents == N_types`), mismatched critic/model capacities across baselines, and nondeterministic dict/key ordering.
+
+10. **Build the automated test suite**
+    - Unit tests for environment invariants, constraints, metrics, and edge cases.
+    - Unit tests for the statistical battery (synthetic inputs with known `p`, `g`, CI, and `χ²`/`JSD` values).
+    - Smoke test for the full training → eval → stats pipeline (tiny step count, runs in seconds).
+    - Tests for any dashboard or research website (including strict warnings check where applicable).
+    - Trigger relevant tests automatically after every code change or batch execution.
+
+---
+
+## Phase 3: Iterative Experiment Engine
+
+Chain the pipeline with **incremental saving** so crashes never discard completed runs:
+
+```text
+Train (queued, multi-algo)
+  → Fixed-Seed Deterministic Eval (strictly disjoint from training seeds)
+  → Automated Statistical Battery
+  → Automated Diagnostic Interpretation
+  → Update JSON Registry + Human-Readable Run Matrix (.md) + Modular Project Log
+```
+
+### Recommended Statistical Battery
+- Central tendency & spread: `Mean ± SD`, **Interquartile Mean (IQM)** with bootstrap `95% CI` (e.g., 10,000 samples).
+- Binary failure/crash rates: exact **Clopper–Pearson `95% CI`**.
+- Pairwise tests: Welch's *t*-test with **Holm–Bonferroni** adjustment across the pre-registered family, plus **Hedges' *g*** effect size.
+- Behavioral/distribution checks (when relevant): `χ²`, Jensen–Shannon divergence (**JSD**), or equivalent divergence metrics.
+- Generalization & safety checks: out-of-distribution (OOD) / zero-shot transfer and ablation of safety layers (measuring real failure/crash rates).
+
+### Automated Diagnostic Interpretation Guardrails
+After each batch, run an interpretation script that summarizes **diagnostic flags** for human review:
+- *High variance / bimodal seeds detected* → inspect individual seed trajectories and initialization nondeterminism.
+- *Trivial heuristic beats learned models* → investigate reward structure, constraints, or problem difficulty.
+- *Large raw effect vanishes after Holm correction* → report honestly as non-significant; consider larger seed count only if justified.
+- *Behavioral divergence without performance gain* → document as a specialization vs. efficiency trade-off.
+- *OOD anomaly (zero-shot > native training)* → check class-frequency skew or training stability; label untested explanations as hypotheses.
+
+> **Anti-p-hacking rule:** Automated interpretation may *diagnose and suggest hypotheses*, but must **never** silently tune hyperparameters or cherry-pick tests to chase `p < 0.05`.
+
+### Iteration Gate
+After each cycle:
+1. Read the statistical output and diagnostic flags.
+2. Identify whether a **code bug fix**, **new ablation**, **additional scale/seed**, or **clean negative-result acceptance** is warranted.
+3. Document diagnosis + fix, commit cleanly, and repeat until the evidence solidly supports or refutes each RQ.
+4. Perform a careful **dead-code / legacy-file cleanup pass** before major sweeps (verify nothing active is removed).
+
+---
+
+## Phase 4: Manuscript, Adversarial Review & Submission
+
+11. **Draft directly in the official venue template**
+    - Create a dedicated `paper/` directory using the venue's `.sty`/`.cls`/`.bst` from day one.
+    - Keep author metadata in a **separate file** (e.g., `Authors.tex`) so switching between double-blind review and camera-ready is a one-line swap.
+
+12. **Single-source-of-truth tables & publication-grade figures**
+    - Export tables/LaTeX rows and figures directly from result JSONs — never hand-transcribe numbers.
+    - Figure checklist:
+      - Readable fonts at final print column width (check PDF at 100% zoom).
+      - Legends placed outside data/error bars; no overlapping annotations.
+      - Closed-loop diagrams actually show closing feedback arrows.
+      - Colorblind-safe palette and high-contrast grayscale legibility.
+    - Caption checklist:
+      - Concise (1–2 lines), self-contained.
+      - Explicitly state bolding rules, error-bar meanings, and any omitted series.
+
+13. **Run 2–3 structured hostile-reviewer ("Reviewer #2") passes *before* deadline day**
+    - Trace every claim in the Abstract, Contributions, Results, and Conclusion back to:
+      1. Exact table/figure number
+      2. Statistical test (including corrected `p`-value)
+      3. Actual code behavior
+    - Fix one blocker at a time with minimal, surgical edits.
+    - Replace overclaiming verbs (`prove`, `decisive`, `purely`) with calibrated empirical language (`show`, `observe`, `under finite budgets`).
+    - Disclose limitations honestly (confounds, non-significance after correction, heuristic performance, sim-to-real gaps).
+
+14. **Venue compliance & double-blind submission check**
+    - **Format:** Correct template, page count, abstract word count, total char count, margins, no float-only trailing pages, balanced spacing between stacked floats/captions.
+    - **References:** Verify every citation actually supports its claim, check venue/year/volume/pages/DOI, and brace-protect capitalization (`{PPO}`, `{ISO}`, `{CAVs}`, `{UDS}`).
+    - **Anonymity (if double-blind):**
+      - Search the PDF for author names, emails, affiliations, supervisor names, repo URLs, and website URLs (`0` matches).
+      - Clear PDF `Author` metadata (`\hypersetup{pdfauthor={}}`).
+      - Use an anonymous filename (e.g., `Venue_2027_Anonymous.pdf`).
+    - **AI disclosure:** Include any required AI-assistance declaration under the venue's specified heading and obtain co-author sign-off.
+    - **Submission:** Upload → preview inside the submission portal → verify confirmation email & **record the Paper ID** → save an exact copy of the submitted PDF.
+
+---
+
+## Core Best Practices
+
+- **`.agentignore`:** Exclude checkpoints, huge logs, raw data dumps, virtualenvs, and compiled artifacts to keep AI context clean and token-efficient.
+- **Modular project log:** Split logs by phase (`docs/project_logs/phase_01.md`, `phase_02.md`, ...) instead of one bloated file, linked from a concise index.
+- **Dual run registry:** Maintain both a machine-readable `training_registry.json` and a human-readable batch matrix `.md` mapping run IDs → configs → hardware → results.
+- **Up-to-date `README.md`:** Exact copy-paste commands for setup, training, evaluation, dashboard, statistical battery, figure generation, tests, and website.
+- **Dedicated local dashboard (Web UI):** Build a minimal local web dashboard with presets, paper defaults, and a sequential multi-algorithm queue — and smoke-test the queue end-to-end before launching long runs.
+- **Public research website (GitHub Pages):** Build early, sync metrics automatically from exported `summary.json`, cover it with automated tests (`python -W error`), and **keep links out of double-blind review PDFs** until camera-ready.
+- **Protect starred GitHub repos during double-blind review:** Never switch a starred public repo to private (GitHub permanently deletes stars). Keep the code repo public without adding the new paper title/PDF, and push the manuscript to a **separate private repo** until acceptance/camera-ready.
+- **Commit hygiene:** Commit after every verified milestone (bug fix, test pass, experiment batch, review pass) so everything stays revertible and auditable.
